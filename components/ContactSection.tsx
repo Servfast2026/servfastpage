@@ -69,58 +69,82 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* FORM */}
-          <motion.form
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="rounded-2xl bg-white p-8 text-[#0B2A4A] shadow-lg"
-          >
-            <div className="grid gap-6">
-              <div>
-                <label className="block text-sm font-semibold">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-[#E43D26] focus:outline-none"
-                  placeholder="Your name"
-                />
-              </div>
+        <motion.form
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  onSubmit={(e) => {
+    e.preventDefault();
 
-              <div>
-                <label className="block text-sm font-semibold">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-[#E43D26] focus:outline-none"
-                  placeholder="you@email.com"
-                />
-              </div>
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
-              <div>
-                <label className="block text-sm font-semibold">
-                  Message
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-[#E43D26] focus:outline-none"
-                  placeholder="Tell us about your project"
-                />
-              </div>
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const message = formData.get("message");
 
-              <button
-                type="submit"
-                className="mt-4 rounded-full bg-[#E43D26] py-4 font-bold text-white transition hover:bg-[#c7331f]"
-              >
-                Send Message
-              </button>
-            </div>
-          </motion.form>
+    const subject = encodeURIComponent(
+      "New contact from ServFast website"
+    );
+
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href = `mailto:cts@servfastservices.com?subject=${subject}&body=${body}`;
+  }}
+  className="rounded-2xl bg-white p-8 text-[#0B2A4A] shadow-lg"
+>
+  <div className="grid gap-6">
+    <div>
+      <label className="block text-sm font-semibold">
+        Full Name
+      </label>
+      <input
+        type="text"
+        name="name"
+        required
+        className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3"
+        placeholder="Your name"
+      />
+    </div>
+
+    <div>
+      <label className="block text-sm font-semibold">
+        Email Address
+      </label>
+      <input
+        type="email"
+        name="email"
+        required
+        className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3"
+        placeholder="you@email.com"
+      />
+    </div>
+
+    <div>
+      <label className="block text-sm font-semibold">
+        Message
+      </label>
+      <textarea
+        name="message"
+        rows={4}
+        required
+        className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3"
+        placeholder="Tell us about your project"
+      />
+    </div>
+
+    <button
+      type="submit"
+      className="mt-4 rounded-full bg-[#E43D26] py-4 font-bold text-white transition hover:bg-[#c7331f]"
+    >
+      Send Message
+    </button>
+  </div>
+</motion.form>
+
+
         </div>
       </div>
     </section>
