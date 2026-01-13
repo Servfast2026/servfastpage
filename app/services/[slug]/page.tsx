@@ -1,3 +1,4 @@
+import React from "react";
 import { services } from "@/data/services";
 import { notFound } from "next/navigation";
 import {
@@ -12,7 +13,8 @@ type Props = {
   }>;
 };
 
-const icons: Record<string, JSX.Element> = {
+/* ICON MAP (SIN JSX.Element) */
+const icons: Record<string, React.ReactNode> = {
   "deep-cleaning": <HiOutlineSparkles size={48} />,
   "general-cleaning": <HiOutlineSparkles size={48} />,
   "cleaning-residential-commercial": <HiOutlineSparkles size={48} />,
@@ -131,21 +133,28 @@ export default async function ServicePage({ params }: Props) {
   );
 }
 
+/* FEATURE BLOCK */
 function SimpleFeature({
   icon,
   title,
   text,
 }: {
-  icon: JSX.Element;
+  icon: React.ReactNode;
   title: string;
   text: string;
 }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="text-3xl text-[#E43D26]">{icon}</div>
+      <div className="text-3xl text-[#E43D26]">
+        {icon}
+      </div>
       <div>
-        <h3 className="text-lg font-semibold">{title}</h3>
-        <p className="mt-2 text-gray-600">{text}</p>
+        <h3 className="text-lg font-semibold">
+          {title}
+        </h3>
+        <p className="mt-2 text-gray-600">
+          {text}
+        </p>
       </div>
     </div>
   );

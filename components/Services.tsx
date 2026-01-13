@@ -7,7 +7,7 @@ export default function Services() {
   const services = [
     {
       title: "ServFast Process",
-      desc: "The healthiest and most advanced cleaning and disinfection system available.",
+      desc: "Effective solution for any type of service in any location with an advanced cleaning, demolition and more system",
       icon: Drop,
       href: "#",
     },
