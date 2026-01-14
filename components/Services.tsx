@@ -18,7 +18,7 @@ export default function Services() {
       href: "#",
     },
     {
-      title: "Business Cleaning",
+      title: "Comercial Cleaning",
       desc: "Our commercial cleaning services create happier employees and customers.",
       icon: Buildings,
       href: "#",
@@ -26,7 +26,7 @@ export default function Services() {
   ];
 
   return (
-    <section className="relative bg-[#f3f8fa] py-32">
+    <section className="relative bg-[#f3f8fa] py-32" id="services">
       <div className="mx-auto max-w-[1100px] px-6 font-montserrat">
         {/* TITLE */}
         <div className="mb-20 text-center">

@@ -43,12 +43,12 @@ export default function InstagramSection() {
       <div className="flex justify-center mt-12 md:justify-end md:-mt-70">
   <div className="w-[320px] md:w-[360px] h-[560px] md:h-[640px] overflow-hidden rounded-2xl border bg-white shadow-md">
     <iframe
-      src={`${postUrl}embed`}
-      className="h-full w-full"
-      frameBorder="0"
-      scrolling="no"
-      allowTransparency
-    />
+  src={`${postUrl}embed`}
+  className="h-full w-full"
+  frameBorder="0"
+  scrolling="no"
+/>
+
   </div>
 </div>
 
