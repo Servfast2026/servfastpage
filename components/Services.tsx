@@ -82,26 +82,7 @@ export default function Services() {
                   {service.desc}
                 </p>
 
-                <span
-                  className="
-                    inline-flex
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-[#c7d800]
-                    px-7
-                    py-2
-                    text-sm
-                    font-semibold
-                    text-[#0B2A4A]
-                    transition
-                    hover:bg-[#c7d800]
-                    hover:text-white
-                  "
-                >
-                  Learn More
-                </span>
+                
               </motion.a>
             );
           })}
