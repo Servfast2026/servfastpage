@@ -1,7 +1,41 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FiPhone, FiMail, FiInstagram } from "react-icons/fi";
+import { services } from "@/data/services";
+
+type LinkItem = {
+  label: string;
+  href: string;
+  submenu?: { label: string; href: string }[];
+};
+
+const NAV_LINKS: LinkItem[] = [
+  {
+    label: "Services",
+    href: "/services",
+    submenu: services.map((service) => ({
+      label: service.name,
+      href: `/services/${service.slug}`,
+    })),
+  },
+  {
+    label: "Our Locations",
+    href: "/locations",
+    submenu: [
+      { label: "Pennsylvania", href: "/locations/pennsylvania" },
+      { label: "Allentown", href: "/locations/allentown" },
+      { label: "Washington DC", href: "/locations/washington-dc" },
+      { label: "Maryland", href: "/locations/maryland" },
+      { label: "Virginia", href: "/locations/virginia" },
+    ],
+  },
+  { label: "Our Mission", href: "/our-mission" },
+  { label: "About ServFast", href: "/about" },
+];
+
+const PHONE_NUMBER = "+18352223797";
 
 export default function Footer() {
   return (
@@ -25,16 +59,19 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* LINKS */}
+          {/* SERVICES */}
           <div>
             <h4 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#FFC83D]">
               Services
             </h4>
             <ul className="space-y-3 text-sm text-white/80">
-              <li><a href="#" className="hover:text-white">Cleaning Services</a></li>
-              <li><a href="#" className="hover:text-white">Disinfection</a></li>
-              <li><a href="#" className="hover:text-white">Demolition</a></li>
-              <li><a href="#" className="hover:text-white">Restoration</a></li>
+              {NAV_LINKS[0].submenu?.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -44,9 +81,15 @@ export default function Footer() {
               Company
             </h4>
             <ul className="space-y-3 text-sm text-white/80">
-              <li><a href="#" className="hover:text-white">About ServFast</a></li>
-              <li><a href="#" className="hover:text-white">Our Process</a></li>
-              <li><a href="#contact" className="hover:text-white">Contact</a></li>
+              {NAV_LINKS.filter(
+                (link) => !link.submenu
+              ).map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="hover:text-white">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -59,7 +102,7 @@ export default function Footer() {
             <div className="space-y-4 text-sm text-white/80">
               <div className="flex items-center gap-3">
                 <FiPhone />
-                <a href="tel:+18352223797" className="hover:text-white">
+                <a href={`tel:${PHONE_NUMBER}`} className="hover:text-white">
                   +1 835 222 3797
                 </a>
               </div>
@@ -96,7 +139,15 @@ export default function Footer() {
           </span>
 
           <span>
-            Built with professionalism & speed.
+            Developed by{" "}
+            <a
+              href="https://codew.com.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white hover:text-[#FFC83D]"
+            >
+              Codew
+            </a>
           </span>
         </div>
       </div>
