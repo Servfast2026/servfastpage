@@ -33,10 +33,6 @@ export default function Services() {
           <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0B2A4A]">
             ServFast
           </h3>
-          <h2 className="mt-4 text-4xl font-extrabold leading-tight text-[#0B2A4A] md:text-5xl">
-            House Cleaning <br />
-            and Maid Services
-          </h2>
         </div>
 
         {/* CARDS */}
