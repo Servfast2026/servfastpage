@@ -4,6 +4,7 @@ import { Bebas_Neue } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import "./globals.css";
+import LenisProvider from "@/components/LenisProvider";
 
 const bebas = Bebas_Neue({
   subsets: ["latin"],
@@ -128,9 +129,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={bebas.variable}>
       <body className="bg-black text-white antialiased">
-        <Nav />
-        {children}
-        <Footer />
+        <LenisProvider>
+          <Nav />
+          {children}
+          <Footer />
+        </LenisProvider>
       </body>
     </html>
   );
